@@ -30,9 +30,16 @@ public class WalletFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_wallet, container, false);
 
         dbHelper = new DatabaseHelper(getContext());
+
         // Lấy tên người dùng đang đăng nhập
         SharedPreferences prefs = getActivity().getSharedPreferences("KiemTraDangNhap", Context.MODE_PRIVATE);
         currentUser = prefs.getString("username", "");
+
+        // ==========================================================
+        // KHU VỰC SỬA BUG: Ánh xạ và hiển thị tên người dùng động
+        TextView tvXinChaoVi = view.findViewById(R.id.tvXinChaoVi);
+        tvXinChaoVi.setText("Xin chào, " + currentUser + " 👋");
+        // ==========================================================
 
         tvTongSoDuVi = view.findViewById(R.id.tvTongSoDuVi);
         layoutDanhSachVi = view.findViewById(R.id.layoutDanhSachVi);
